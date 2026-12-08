@@ -1,0 +1,202 @@
+@import 'tailwindcss' source(none);
+@source '../src';
+@import 'tw-animate-css';
+
+@custom-variant dark (&:is(.dark *));
+
+/* ── Depth Seminar palette ────────────────────────────────────────────────
+   Disciplined near-black neutral surface + one lantern-amber light source.
+   Neutrals are tinted toward the brand hue (warm greys, hue 70).
+   ───────────────────────────────────────────────────────────────────────── */
+:root {
+  --radius: 0.5rem;
+
+  /* surfaces, darkest → lightest */
+  --bg: oklch(0.16 0.005 70);
+  --bg-sunk: oklch(0.125 0.005 70);
+  --surface: oklch(0.19 0.006 70);
+  --surface-raised: oklch(0.23 0.007 70);
+
+  /* text */
+  --fg: oklch(0.97 0.004 80);
+  --fg-muted: oklch(0.72 0.008 72);
+  --fg-faint: oklch(0.63 0.008 72);
+
+  /* one light source: lantern amber */
+  --accent: oklch(0.79 0.125 78);
+  --accent-strong: oklch(0.86 0.135 82);
+  --accent-sunk: oklch(0.66 0.115 74);
+  --accent-ink: oklch(0.19 0.03 70);
+  --accent-wash: oklch(0.79 0.125 78 / 0.12);
+
+  /* supporting signal: cold dust for contrast against the warm light */
+  --signal: oklch(0.72 0.05 220);
+
+  /* strokes */
+  --line: oklch(0.32 0.008 70);
+  --line-strong: oklch(0.42 0.01 70);
+
+  /* the light field — radial pools, not a linear tech gradient */
+  --glow-room:
+    radial-gradient(120% 80% at 80% -10%, oklch(0.79 0.125 78 / 0.16), transparent 58%),
+    radial-gradient(90% 70% at 0% 105%, oklch(0.72 0.05 220 / 0.08), transparent 60%);
+  --glow-lamp:
+    radial-gradient(circle at 50% 0%, oklch(0.86 0.135 82 / 0.22), transparent 62%);
+
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@theme inline {
+  --color-bg: var(--bg);
+  --color-bg-sunk: var(--bg-sunk);
+  --color-surface: var(--surface);
+  --color-surface-raised: var(--surface-raised);
+  --color-fg: var(--fg);
+  --color-fg-muted: var(--fg-muted);
+  --color-fg-faint: var(--fg-faint);
+  --color-accent: var(--accent);
+  --color-accent-strong: var(--accent-strong);
+  --color-accent-sunk: var(--accent-sunk);
+  --color-accent-ink: var(--accent-ink);
+  --color-accent-wash: var(--accent-wash);
+  --color-signal: var(--signal);
+  --color-line: var(--line);
+  --color-line-strong: var(--line-strong);
+
+  --radius-sm: calc(var(--radius) - 2px);
+  --radius-md: var(--radius);
+  --radius-lg: calc(var(--radius) + 4px);
+
+  --font-sans:
+    ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  --font-mono:
+    ui-monospace, 'SF Mono', 'JetBrains Mono', 'Cascadia Mono', Consolas, monospace;
+}
+
+/* ── shadcn bridge ────────────────────────────────────────────────────────
+   shadcn components (button, input, card, scroll-area) read these names.
+   ───────────────────────────────────────────────────────────────────────── */
+:root {
+  --background: var(--bg);
+  --foreground: var(--fg);
+  --card: var(--surface);
+  --card-foreground: var(--fg);
+  --popover: var(--surface-raised);
+  --popover-foreground: var(--fg);
+  --primary: var(--accent);
+  --primary-foreground: var(--accent-ink);
+  --secondary: var(--surface-raised);
+  --secondary-foreground: var(--fg);
+  --muted: var(--surface-raised);
+  --muted-foreground: var(--fg-muted);
+  --accent-color: var(--accent-wash);
+  --accent-foreground: var(--accent);
+  --destructive: oklch(0.63 0.2 27);
+  --border: var(--line);
+  --input: var(--line);
+  --ring: var(--accent);
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-destructive: var(--destructive);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  html {
+    color-scheme: dark;
+    -webkit-text-size-adjust: 100%;
+  }
+
+  body {
+    @apply bg-bg text-fg font-sans antialiased;
+    background-image: var(--glow-room);
+    background-attachment: fixed;
+    min-height: 100svh;
+    font-feature-settings: 'ss01', 'cv05';
+  }
+
+  ::selection {
+    background: var(--accent-wash);
+    color: var(--fg);
+  }
+
+  :focus-visible {
+    outline: 2px dashed var(--accent);
+    outline-offset: 3px;
+    border-radius: 2px;
+  }
+
+  h1,
+  h2,
+  h3 {
+    text-wrap: balance;
+    letter-spacing: -0.02em;
+  }
+
+  p {
+    text-wrap: pretty;
+  }
+}
+
+@layer utilities {
+  .glow-lamp {
+    background-image: var(--glow-lamp);
+  }
+
+  .rise {
+    animation: rise 0.6s var(--ease-out) both;
+  }
+
+  .rise-late {
+    animation: rise 0.6s var(--ease-out) 0.12s both;
+  }
+
+  .rise-later {
+    animation: rise 0.6s var(--ease-out) 0.24s both;
+  }
+
+  @keyframes rise {
+    from {
+      opacity: 0;
+      transform: translateY(10px) scale(0.985);
+    }
+    to {
+      opacity: 1;
+      transform: none;
+    }
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .rise,
+  .rise-late,
+  .rise-later {
+    animation: none;
+  }
+
+  *,
+  *::before,
+  *::after {
+    transition-duration: 1ms !important;
+    animation-duration: 1ms !important;
+  }
+}
